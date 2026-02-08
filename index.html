@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sueños en letras | Librería Creativa</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header y navegación -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-book-open"></i> Sueños en letras</h1>
+                <p class="tagline">Donde las historias cobran vida</p>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                    <li><a href="#categorias" class="nav-link">Categorías</a></li>
+                    <li><a href="#destacados" class="nav-link">Destacados</a></li>
+                    <li><a href="#comentarios" class="nav-link">Comentarios</a></li>
+                    <li>
+                        <button id="cart-toggle" class="cart-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección de bienvenida -->
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h2>Descubre tu próxima gran lectura</h2>
+                <p>Explora entre miles de títulos en nuestra colección cuidadosamente seleccionada</p>
+                <a href="#categorias" class="btn">Explorar Categorías</a>
+            </div>
+            <div class="hero-image">
+                <div class="book-stack">
+                    <div class="book book-1"></div>
+                    <div class="book book-2"></div>
+                    <div class="book book-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categorías de libros -->
+        <section id="categorias" class="categories">
+            <div class="container">
+                <h2 class="section-title">Categorías</h2>
+                <p class="section-subtitle">Explora libros por género literario</p>
+                
+                <!-- Filtros de categorías -->
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">Todos</button>
+                    <button class="filter-btn" data-category="fantasia">Fantasía</button>
+                    <button class="filter-btn" data-category="ciencia-ficcion">Ciencia Ficción</button>
+                    <button class="filter-btn" data-category="romance">Romance</button>
+                    <button class="filter-btn" data-category="misterio">Misterio</button>
+                    <button class="filter-btn" data-category="biografia">Biografía</button>
+                </div>
+
+                <!-- Contenedor de libros -->
+                <div class="books-container">
+                    <!-- Los libros se cargarán dinámicamente con JavaScript -->
+                </div>
+                
+                <!-- Navegación entre páginas -->
+                <div class="pagination">
+                    <button id="prev-page" class="pagination-btn"><i class="fas fa-chevron-left"></i> Anterior</button>
+                    <span id="page-info">Página 1 de 4</span>
+                    <button id="next-page" class="pagination-btn">Siguiente <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Libros destacados -->
+        <section id="destacados" class="featured">
+            <div class="container">
+                <h2 class="section-title">Libros Destacados</h2>
+                <p class="section-subtitle">Los más populares este mes</p>
+                
+                <div class="featured-books">
+                    <!-- Libros destacados se cargarán con JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de comentarios -->
+        <section id="comentarios" class="comments">
+            <div class="container">
+                <h2 class="section-title">Comentarios de Lectores</h2>
+                <p class="section-subtitle">Comparte tu experiencia con otros amantes de los libros</p>
+                
+                <div class="comments-container">
+                    <!-- Comentarios existentes -->
+                    <div class="existing-comments">
+                        <!-- Los comentarios se cargarán dinámicamente -->
+                    </div>
+                    
+                    <!-- Formulario para nuevo comentario -->
+                    <div class="new-comment">
+                        <h3>Agregar tu comentario</h3>
+                        <form id="comment-form">
+                            <div class="form-group">
+                                <label for="comment-author">Nombre:</label>
+                                <input type="text" id="comment-author" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="comment-content">Comentario:</label>
+                                <textarea id="comment-content" rows="5" required placeholder="Comparte tu experiencia con la librería..."></textarea>
+                            </div>
+                            <button type="submit" class="btn">Publicar Comentario</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Carrito de compras (modal) -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Tu Carrito de Compras</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items">
+                    <!-- Los productos del carrito se cargarán aquí dinámicamente -->
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-basket"></i>
+                        <p>Tu carrito está vacío</p>
+                        <p>Agrega algunos libros para continuar</p>
+                    </div>
+                </div>
+                <div class="cart-summary">
+                    <div class="cart-total">
+                        <span>Total:</span>
+                        <span id="cart-total-price">$0.00 MXN</span>
+                    </div>
+                    <button id="checkout-btn" class="btn checkout-btn">Proceder al Pago</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-book-open"></i> El Rincón del Lector</h3>
+                    <p>Tu destino literario favorito desde 2010. Ofrecemos una amplia selección de libros en todas las categorías.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Reforma 123, CDMX</p>
+                    <p><i class="fas fa-phone"></i> (55) 1234-5678</p>
+                    <p><i class="fas fa-envelope"></i> info@rinconlector.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-goodreads"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 El Rincón del Lector. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
